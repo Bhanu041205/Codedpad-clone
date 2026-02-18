@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CodedPad - Pads</title>
+	<link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="page">
+	<header class="topbar">
+		<div class="brand">CodedPad</div>
+		<div class="subtitle">Realtime pads without auth</div>
+	</header>
+
+	<main class="container">
+		<section class="panel">
+			<h1>Create a new pad</h1>
+			<form class="form" method="post" action="/pads">
+				<label>
+					<span>Title</span>
+					<input type="text" name="title" placeholder="Untitled Pad" required>
+				</label>
+				<label>
+					<span>Language</span>
+					<select name="language">
+						<option value="plaintext">Plain text</option>
+						<option value="java">Java</option>
+						<option value="javascript">JavaScript</option>
+						<option value="python">Python</option>
+						<option value="html">HTML</option>
+						<option value="css">CSS</option>
+					</select>
+				</label>
+				<button class="button" type="submit">Create pad</button>
+			</form>
+		</section>
+
+		<section class="panel">
+			<h2>Recent pads</h2>
+			<div class="pad-list">
+				<div class="pad-row" th:if="${pads.isEmpty()}">No pads yet.</div>
+				<a class="pad-row" th:each="pad : ${pads}" th:href="@{'/pad/' + ${pad.id}}">
+					<div class="pad-title" th:text="${pad.title}">Untitled</div>
+					<div class="pad-meta" th:text="${pad.language}">plaintext</div>
+				</a>
+			</div>
+		</section>
+	</main>
+</body>
+</html>
